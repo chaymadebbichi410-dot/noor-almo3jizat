@@ -1,0 +1,125 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#d99abb">
+    <meta name="description" content="نور المعجزات: قصص الأنبياء ومعجزاتهم وقصص الأمم السابقة">
+    <title>نور المعجزات 🌙</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="./manifest.json">
+
+    <link rel="icon" type="image/png" href="./icon-512.png">
+    <link rel="apple-touch-icon" href="./icon-512.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<header class="topbar">
+    <a href="#" class="brand" onclick="showHome();return false;">
+        <span class="brand-icon">🌙</span>
+        <span>نور المعجزات</span>
+    </a>
+    <button class="menu-btn" onclick="toggleMenu()">☰</button>
+</header>
+<button id="installBtn" hidden>
+    📲 تثبيت تطبيق نور المعجزات
+</button>
+
+<div class="app-layout">
+    <aside class="sidebar" id="sidebar">
+        <div class="side-heading">القائمة الرئيسية</div>
+        <button class="nav-link active" data-page="home" onclick="showHome()">🏡 الرئيسية</button>
+        <button class="nav-link" data-page="prophets" onclick="showCategory('prophets')">📖 فهرس الأنبياء</button>
+        <button class="nav-link" data-page="miracles" onclick="showCategory('miracles')">✨ فهرس المعجزات</button>
+        <button class="nav-link" data-page="tyrants" onclick="showCategory('tyrants')">👑 الطغاة والكفار</button>
+        <button class="nav-link" data-page="nations" onclick="showCategory('nations')">🏛️ الأمم السابقة</button>
+        <button class="nav-link" data-page="favorites" onclick="showCategory('favorites')">💗 المفضلة</button>
+        <div class="side-note">﴿ لَقَدْ كَانَ فِي قَصَصِهِمْ عِبْرَةٌ ﴾</div>
+    </aside>
+
+    <main class="main-content">
+        <section class="hero" id="hero">
+            <div class="hero-content">
+                <span class="hero-label">رحلة إيمانية بين الماضي والعِبَر</span>
+                <h1>نور المعجزات</h1>
+                <p>اكتشفي معجزات الأنبياء وقصص الأمم السابقة، وتعرّفي على العبر التي تركها لنا التاريخ.</p>
+                <button class="hero-btn" onclick="showCategory('prophets')">ابدئي الرحلة ←</button>
+            </div>
+            <div class="hero-decoration">۞</div>
+        </section>
+
+        <section class="search-area">
+            <div class="search-box">
+                <span>🔎</span>
+                <input id="searchInput" type="search"
+                    placeholder="ابحثي عن نبي أو معجزة أو قصة..."
+                    oninput="searchStories()">
+                <button onclick="clearSearch()">✕</button>
+            </div>
+            <div id="searchResults" class="search-results"></div>
+        </section>
+
+        <div id="content">
+            <section class="welcome-section">
+                <div class="section-heading">
+                    <div>
+                        <span class="eyebrow">اكتشفي محتوى التطبيق</span>
+                        <h2>رحلتك تبدأ من هنا 🌷</h2>
+                    </div>
+                </div>
+                <div class="category-grid">
+                    <button class="category-card pink-card" onclick="showCategory('prophets')">
+                        <span>📖</span><h3>الأنبياء والرسل</h3><p>قصص الأنبياء عليهم السلام</p>
+                    </button>
+                    <button class="category-card purple-card" onclick="showCategory('miracles')">
+                        <span>✨</span><h3>المعجزات</h3><p>آيات الله ومعجزات رسله</p>
+                    </button>
+                    <button class="category-card gold-card" onclick="showCategory('tyrants')">
+                        <span>👑</span><h3>الطغاة والكفار</h3><p>قصص الطغيان وعواقبه</p>
+                    </button>
+                    <button class="category-card green-card" onclick="showCategory('nations')">
+                        <span>🏛️</span><h3>الأمم السابقة</h3><p>قصص الأقوام والعبر</p>
+                    </button>
+                </div>
+            </section>
+
+            <section class="section-block">
+                <div class="section-heading">
+                    <div><span class="eyebrow">قصص مختارة</span><h2>ابدئي بالاكتشاف</h2></div>
+                    <button class="text-btn" onclick="showCategory('prophets')">عرض الكل ←</button>
+                </div>
+                <div class="story-grid" id="featuredStories"></div>
+            </section>
+
+            <section class="quote-banner">
+                <span>❀</span>
+                <p>في قصص الأنبياء والأمم السابقة دروسٌ نتعلّم منها الصبر والإيمان والتواضع.</p>
+                <small>نور المعجزات</small>
+            </section>
+        </div>
+
+        <footer>
+            <div class="footer-logo">🌙 نور المعجزات</div>
+            <p>معجزات الأنبياء وقصص الأمم السابقة وعِبَر من القرآن الكريم</p>
+            <small>© 2026 نور المعجزات</small>
+        </footer>
+    </main>
+</div>
+
+<div id="storyModal" class="modal" onclick="closeModalOutside(event)">
+    <div class="modal-content">
+        <button class="close-modal" onclick="closeStory()">✕</button>
+        <div id="modalBody"></div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
